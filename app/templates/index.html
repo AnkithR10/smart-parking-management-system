@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Parking | Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">P</div>
+
+            <div>
+                <h2>ParkSmart</h2>
+                <small>Management System</small>
+            </div>
+        </div>
+
+        <p class="menu-label">MAIN MENU</p>
+
+        <nav class="navigation">
+
+            <a href="/" class="nav-item active">
+                <span>▦</span> Dashboard
+            </a>
+
+            <span class="nav-item disabled">
+                <span>▤</span> Parking Areas
+            </span>
+
+            <span class="nav-item disabled">
+                <span>▣</span> Parking Slots
+            </span>
+
+            <span class="nav-item disabled">
+                <span>🚗</span> Vehicles
+            </span>
+
+            <span class="nav-item disabled">
+                <span>◷</span> Parking Sessions
+            </span>
+
+            <span class="nav-item disabled">
+                <span>₹</span> Payments
+            </span>
+
+            <p class="menu-label secondary-label">SYSTEM</p>
+
+            <span class="nav-item disabled">
+                <span>▥</span> Reports & Analytics
+            </span>
+
+            <span class="nav-item disabled">
+                <span>⚙</span> Settings
+            </span>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <div class="status-dot"></div>
+            System Online
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+        <header class="topbar">
+
+            <div>
+                <h2>Dashboard Overview</h2>
+                <p>Monitor and manage your parking operations.</p>
+            </div>
+
+            <div class="admin-profile">
+
+                <div class="profile-avatar">A</div>
+
+                <div>
+                    <strong>Administrator</strong>
+                    <small>System Admin</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome-section">
+
+            <div>
+                <h1>Welcome to ParkSmart 👋</h1>
+
+                <p>
+                    Here's what's happening with your parking facility.
+                </p>
+            </div>
+
+            <div class="system-status">
+                <span class="status-dot"></span>
+                All Systems Operational
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS CARDS -->
+        <section class="stats-grid">
+
+            <!-- TOTAL PARKING SLOTS -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Total Parking Slots</span>
+
+                    <div class="stat-icon blue">▦</div>
+                </div>
+
+                <h2>{{ stats.total_slots }}</h2>
+
+                <p>Registered parking slots</p>
+
+            </div>
+
+
+            <!-- AVAILABLE SLOTS -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Available Slots</span>
+
+                    <div class="stat-icon green">✓</div>
+                </div>
+
+                <h2>{{ stats.available_slots }}</h2>
+
+                <p>Slots ready for parking</p>
+
+            </div>
+
+
+            <!-- OCCUPIED SLOTS -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Occupied Slots</span>
+
+                    <div class="stat-icon orange">🚗</div>
+                </div>
+
+                <h2>{{ stats.occupied_slots }}</h2>
+
+                <p>Currently occupied slots</p>
+
+            </div>
+
+
+            <!-- ACTIVE SESSIONS -->
+            <div class="stat-card">
+
+                <div class="stat-top">
+                    <span>Active Sessions</span>
+
+                    <div class="stat-icon purple">◷</div>
+                </div>
+
+                <h2>{{ stats.active_sessions }}</h2>
+
+                <p>Ongoing parking sessions</p>
+
+            </div>
+
+        </section>
+
+
+        <!-- DASHBOARD PANELS -->
+        <section class="content-grid">
+
+
+            <!-- PARKING OCCUPANCY -->
+            <div class="panel occupancy-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Parking Occupancy</h3>
+
+                        <p>
+                            Current parking facility utilization
+                        </p>
+                    </div>
+
+                    <span class="live-badge">
+                        LIVE DATABASE
+                    </span>
+
+                </div>
+
+
+                {% if stats.total_slots > 0 %}
+
+                    {% set occupancy_percentage =
+                        (stats.occupied_slots / stats.total_slots * 100)
+                        | round(1)
+                    %}
+
+                    <div class="occupancy-empty">
+
+                        <h2>{{ occupancy_percentage }}%</h2>
+
+                        <p>Parking occupancy rate</p>
+
+                        <div class="occupancy-progress">
+                            <div class="occupancy-progress-fill"
+                                 style="width: {{ occupancy_percentage }}%">
+                            </div>
+                        </div>
+
+                        <p>
+                            {{ stats.occupied_slots }}
+                            occupied out of
+                            {{ stats.total_slots }} total slots
+                        </p>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="occupancy-empty">
+
+                        <div class="empty-icon">▥</div>
+
+                        <h3>No occupancy data yet</h3>
+
+                        <p>
+                            Parking occupancy statistics will appear
+                            here once parking slots and sessions
+                            are registered.
+                        </p>
+
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- RECENT ACTIVITY -->
+            <div class="panel activity-panel">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Recent Activity</h3>
+
+                        <p>
+                            Latest parking transactions
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="activity-empty">
+
+                    <div class="empty-icon">◷</div>
+
+                    <p>
+                        Recent parking activity will appear here
+                        once vehicle parking sessions are recorded.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FOOTER -->
+        <footer class="footer">
+
+            <p>Smart Parking Management System</p>
+
+            <p>
+                Developed using Python, Flask and SQLite
+            </p>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>
