@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Parking Areas | ParkSmart</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<main class="main-content">
+
+    <header class="topbar">
+        <div>
+            <h2>Parking Areas</h2>
+            <p>Manage your registered parking facilities.</p>
+        </div>
+
+        <a href="{{ url_for('parking_area.add_area') }}"
+           class="action-button">
+            + Add Parking Area
+        </a>
+    </header>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endwith %}
+
+    <section class="panel area-panel">
+
+        <div class="panel-heading">
+            <div>
+                <h3>Registered Parking Areas</h3>
+                <p>Overview of all parking facilities.</p>
+            </div>
+        </div>
+
+        {% if areas %}
+
+            <div class="table-wrapper">
+
+                <table class="data-table">
+
+                    <thead>
+                        <tr>
+                            <th>Area ID</th>
+                            <th>Area Name</th>
+                            <th>Description</th>
+                            <th>Hourly Rate</th>
+                            <th>Total Slots</th>
+                            <th>Available Slots</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for area in areas %}
+
+                            <tr>
+                                <td>#{{ area.area_id }}</td>
+
+                                <td>
+                                    <strong>
+                                        {{ area.area_name }}
+                                    </strong>
+                                </td>
+
+                                <td>
+                                    {{ area.description or "—" }}
+                                </td>
+
+                                <td>
+                                    ₹{{ "%.2f"|format(area.hourly_rate) }}
+                                </td>
+
+                                <td>{{ area.total_slots }}</td>
+
+                                <td>{{ area.available_slots or 0 }}</td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        {% else %}
+
+            <div class="empty-state">
+                <h3>No parking areas registered</h3>
+                <p>Create your first parking area to get started.</p>
+            </div>
+
+        {% endif %}
+
+    </section>
+
+    <footer class="footer">
+        <p>Smart Parking Management System</p>
+        <p>ParkSmart Administration</p>
+    </footer>
+
+</main>
+
+</body>
+</html>

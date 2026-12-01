@@ -1,0 +1,160 @@
+
+{% extends "parking_slots/base.html" %}
+
+{% block title %}Bulk Create Parking Slots | ParkSmart{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Bulk Create Parking Slots</h1>
+        <p>Generate multiple parking spaces automatically.</p>
+    </div>
+
+    <a href="{{ url_for('parking_slot.list_slots') }}"
+       class="button button-secondary">
+        Back to Slots
+    </a>
+</header>
+
+<section class="panel form-container">
+
+    <h2>Bulk Slot Generation</h2>
+
+    <p class="muted">
+        Configure the numbering pattern and generate multiple slots in one operation.
+    </p>
+
+    {% if not areas %}
+
+        <div class="flash error" style="margin-top:20px;">
+            No parking areas are registered. Create a parking area before generating slots.
+        </div>
+
+        <a href="{{ url_for('parking_area.list_areas') }}"
+           class="button button-primary">
+            Go to Parking Areas
+        </a>
+
+    {% else %}
+
+        <form method="POST"
+              action="{{ url_for('parking_slot.bulk_add_slots') }}">
+
+            <div class="form-group">
+                <label for="area_id">Parking Area *</label>
+
+                <select id="area_id" name="area_id" required>
+                    <option value="">Select a parking area</option>
+
+                    {% for area in areas %}
+                        <option value="{{ area.area_id }}"
+                            {% if request.form.get('area_id') == area.area_id|string %}selected{% endif %}>
+                            {{ area.area_name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="prefix">Slot Prefix</label>
+
+                <input
+                    type="text"
+                    id="prefix"
+                    name="prefix"
+                    maxlength="20"
+                    placeholder="Example: A"
+                    value="{{ request.form.get('prefix', 'A') }}"
+                >
+
+                <small class="helper">
+                    The prefix identifies the slot group. For example, A produces A01, A02 and A03.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="start_number">Starting Number *</label>
+
+                <input
+                    type="number"
+                    id="start_number"
+                    name="start_number"
+                    min="1"
+                    max="999999"
+                    value="{{ request.form.get('start_number', '1') }}"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="end_number">Ending Number *</label>
+
+                <input
+                    type="number"
+                    id="end_number"
+                    name="end_number"
+                    min="1"
+                    max="999999"
+                    value="{{ request.form.get('end_number', '20') }}"
+                    required
+                >
+
+                <small class="helper">
+                    Maximum 500 slots can be generated in one operation.
+                </small>
+            </div>
+
+            <div class="form-group">
+                <label for="number_width">Number Formatting *</label>
+
+                <select id="number_width" name="number_width" required>
+                    <option value="1">1, 2, 3</option>
+                    <option value="2" selected>01, 02, 03</option>
+                    <option value="3">001, 002, 003</option>
+                    <option value="4">0001, 0002, 0003</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="vehicle_type">Supported Vehicle Type *</label>
+
+                <select id="vehicle_type" name="vehicle_type" required>
+                    <option value="">Select vehicle type</option>
+                    <option value="CAR">Car</option>
+                    <option value="BIKE">Bike</option>
+                    <option value="EV">Electric Vehicle (EV)</option>
+                    <option value="ANY">Any Vehicle</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="slot_status">Initial Slot Status *</label>
+
+                <select id="slot_status" name="slot_status" required>
+                    <option value="ACTIVE">Active</option>
+                    <option value="MAINTENANCE">Maintenance</option>
+                </select>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="button button-primary">
+                    Generate Parking Slots
+                </button>
+
+                <a href="{{ url_for('parking_slot.list_slots') }}"
+                   class="button button-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

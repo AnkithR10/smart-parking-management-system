@@ -419,3 +419,168 @@ body {
     border-radius: 20px;
     transition: width 0.4s ease;
 }
+
+
+/* Parking Area Management */
+
+.action-button,
+.back-button {
+    display: inline-block;
+    padding: 11px 17px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    border: none;
+    cursor: pointer;
+}
+
+.action-button {
+    background: #3978ed;
+    color: white;
+}
+
+.action-button:hover {
+    background: #245fc5;
+}
+
+.back-button {
+    background: #edf1f7;
+    color: #39475b;
+}
+
+.area-panel,
+.form-panel {
+    margin-top: 30px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin-top: 25px;
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+.data-table th,
+.data-table td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f5;
+    font-size: 13px;
+}
+
+.data-table th {
+    color: #718096;
+    background: #f8fafd;
+    font-weight: 600;
+}
+
+.data-table td {
+    color: #465368;
+}
+
+.data-table tbody tr:hover {
+    background: #f8faff;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 65px 15px;
+}
+
+.empty-state h3 {
+    font-size: 16px;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #8290a4;
+    font-size: 13px;
+}
+
+.form-panel {
+    max-width: 750px;
+}
+
+.form-panel h3 {
+    font-size: 18px;
+}
+
+.form-description {
+    color: #8290a4;
+    font-size: 13px;
+    margin-top: 7px;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dce3ed;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border-color: #3978ed;
+    box-shadow: 0 0 0 3px rgba(57, 120, 237, 0.10);
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.flash-message {
+    padding: 13px 16px;
+    border-radius: 7px;
+    margin-top: 20px;
+    font-size: 13px;
+}
+
+.flash-message.success {
+    background: #e5f8ef;
+    color: #188653;
+}
+
+.flash-message.error {
+    background: #fff0f0;
+    color: #c03939;
+}
+
+@media (max-width: 700px) {
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions > * {
+        flex: 1;
+        text-align: center;
+    }
+}

@@ -1,0 +1,132 @@
+
+{% extends "parking_slots/base.html" %}
+
+{% block title %}Parking Sessions | ParkSmart{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Parking Sessions</h1>
+        <p>Monitor vehicles currently parked in your facilities.</p>
+    </div>
+
+    <a href="{{ url_for('parking_session.create_session') }}"
+       class="button button-primary">
+        + New Vehicle Entry
+    </a>
+</header>
+
+<section class="stats-grid">
+
+    <div class="summary-card">
+        <p>Active Parking Sessions</p>
+        <h2>{{ total_active }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>Currently Parked Vehicles</p>
+        <h2>{{ total_active }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>Session Management</p>
+        <h2>Live</h2>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2>Active Parking Records</h2>
+    <p class="muted">
+        Vehicles that have entered the parking facility and have not exited.
+    </p>
+
+    {% if sessions %}
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Session ID</th>
+                        <th>Registration Number</th>
+                        <th>Owner</th>
+                        <th>Vehicle Type</th>
+                        <th>Parking Area</th>
+                        <th>Slot</th>
+                        <th>Entry Time</th>
+                        <th>Hourly Rate</th>
+                        <th>Operator</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for session in sessions %}
+
+                        <tr>
+                            <td>#{{ session.session_id }}</td>
+
+                            <td>
+                                <strong>{{ session.registration_number }}</strong>
+                            </td>
+
+                            <td>{{ session.owner_name }}</td>
+
+                            <td>{{ session.vehicle_type }}</td>
+
+                            <td>{{ session.area_name }}</td>
+
+                            <td>{{ session.slot_number }}</td>
+
+                            <td>{{ session.entry_time }}</td>
+
+                            <td>
+                                &#8377;{{ "%.2f"|format(session.hourly_rate) }}
+                            </td>
+
+                            <td>{{ session.operator_name }}</td>
+
+                            <td>
+                                <span class="status status-active">
+                                    ACTIVE
+                                </span>
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No active parking sessions</h3>
+            <p>There are currently no vehicles parked in the facility.</p>
+
+            <br>
+
+            <a href="{{ url_for('parking_session.create_session') }}"
+               class="button button-primary">
+                Register Vehicle Entry
+            </a>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<footer class="footer">
+    <p>Smart Parking Management System</p>
+    <p>ParkSmart Administration</p>
+</footer>
+
+{% endblock %}

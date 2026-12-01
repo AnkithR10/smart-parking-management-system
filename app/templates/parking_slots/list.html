@@ -1,0 +1,108 @@
+
+{% extends "parking_slots/base.html" %}
+
+{% block title %}Parking Slots | ParkSmart{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Parking Slots</h1>
+        <p>Manage and monitor individual parking spaces.</p>
+    </div>
+
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="{{ url_for('parking_slot.add_slot') }}"
+           class="button button-primary">
+            + Add Single Slot
+        </a>
+
+        <a href="{{ url_for('parking_slot.bulk_add_slots') }}"
+           class="button button-primary">
+            + Bulk Create Slots
+        </a>
+    </div>
+</header>
+
+<section class="stats-grid">
+
+    <div class="summary-card">
+        <p>Total Parking Slots</p>
+        <h2>{{ summary.total_slots }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>Active Slots</p>
+        <h2>{{ summary.active_slots }}</h2>
+    </div>
+
+    <div class="summary-card">
+        <p>Under Maintenance</p>
+        <h2>{{ summary.maintenance_slots }}</h2>
+    </div>
+
+</section>
+
+<section class="panel">
+
+    <h2>Registered Parking Slots</h2>
+    <p class="muted">Overview of all registered parking spaces.</p>
+
+    {% if slots %}
+
+        <div class="table-wrapper">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Slot ID</th>
+                        <th>Slot Number</th>
+                        <th>Parking Area</th>
+                        <th>Vehicle Type</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for slot in slots %}
+                        <tr>
+                            <td>#{{ slot.slot_id }}</td>
+
+                            <td>
+                                <strong>{{ slot.slot_number }}</strong>
+                            </td>
+
+                            <td>{{ slot.area_name }}</td>
+
+                            <td>{{ slot.supported_vehicle_type }}</td>
+
+                            <td>
+                                {% if slot.slot_status == "ACTIVE" %}
+                                    <span class="status status-active">
+                                        Active
+                                    </span>
+                                {% else %}
+                                    <span class="status status-maintenance">
+                                        Maintenance
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No parking slots registered yet</h3>
+            <p>Create your first parking slot or generate multiple slots in bulk.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

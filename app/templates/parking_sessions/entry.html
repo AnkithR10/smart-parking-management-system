@@ -1,0 +1,171 @@
+
+{% extends "parking_slots/base.html" %}
+
+{% block title %}Vehicle Entry | ParkSmart{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Register Vehicle Entry</h1>
+        <p>Create a new parking session for a registered vehicle.</p>
+    </div>
+
+    <a href="{{ url_for('parking_session.list_sessions') }}"
+       class="button button-secondary">
+        Back to Sessions
+    </a>
+</header>
+
+<section class="panel form-container">
+
+    <h2>Vehicle Entry Details</h2>
+
+    <p class="muted">
+        Select the vehicle, available parking slot and responsible operator.
+    </p>
+
+    {% if vehicles and users and available_slots %}
+
+        <form method="POST"
+              action="{{ url_for('parking_session.create_session') }}">
+
+            <div class="form-group">
+
+                <label for="vehicle_id">Registered Vehicle</label>
+
+                <select id="vehicle_id"
+                        name="vehicle_id"
+                        required>
+
+                    <option value="">Select a vehicle</option>
+
+                    {% for vehicle in vehicles %}
+
+                        <option value="{{ vehicle.vehicle_id }}">
+                            {{ vehicle.registration_number }}
+                            - {{ vehicle.owner_name }}
+                            ({{ vehicle.vehicle_type }})
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <small class="helper">
+                    Only previously registered vehicles are available.
+                </small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="slot_id">Available Parking Slot</label>
+
+                <select id="slot_id"
+                        name="slot_id"
+                        required>
+
+                    <option value="">Select a parking slot</option>
+
+                    {% for slot in available_slots %}
+
+                        <option value="{{ slot.slot_id }}">
+
+                            {{ slot.area_name }}
+                            - {{ slot.slot_number }}
+                            ({{ slot.supported_vehicle_type }})
+                            - &#8377;{{ "%.2f"|format(slot.hourly_rate) }}/hour
+
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <small class="helper">
+                    Only vacant and active parking slots are displayed.
+                    Vehicle compatibility is validated when submitting.
+                </small>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="user_id">Responsible Operator</label>
+
+                <select id="user_id"
+                        name="user_id"
+                        required>
+
+                    <option value="">Select an operator</option>
+
+                    {% for user in users %}
+
+                        <option value="{{ user.user_id }}">
+                            {{ user.full_name }}
+                            ({{ user.role }})
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <small class="helper">
+                    This operator will be recorded against the session.
+                </small>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="button button-primary">
+                    Create Parking Session
+                </button>
+
+                <a href="{{ url_for('parking_session.list_sessions') }}"
+                   class="button button-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    {% elif not vehicles %}
+
+        <div class="empty-state">
+            <h3>No registered vehicles found</h3>
+            <p>Register a vehicle before creating a parking session.</p>
+
+            <a href="{{ url_for('vehicle.add_vehicle') }}"
+               class="button button-primary">
+                Register Vehicle
+            </a>
+        </div>
+
+    {% elif not users %}
+
+        <div class="empty-state">
+            <h3>No active operators found</h3>
+            <p>An active operator account is required to create a session.</p>
+        </div>
+
+    {% else %}
+
+        <div class="empty-state">
+            <h3>No available parking slots</h3>
+            <p>All parking slots are occupied or under maintenance.</p>
+        </div>
+
+    {% endif %}
+
+</section>
+
+<footer class="footer">
+    <p>Smart Parking Management System</p>
+    <p>ParkSmart Administration</p>
+</footer>
+
+{% endblock %}
