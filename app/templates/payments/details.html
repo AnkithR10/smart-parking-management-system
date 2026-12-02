@@ -1,0 +1,126 @@
+{% extends "parking_slots/base.html" %}
+
+{% block title %}Payment #{{ payment.payment_id }} | ParkSmart{% endblock %}
+
+{% block content %}
+
+<header class="page-header">
+    <div>
+        <h1>Payment Details</h1>
+        <p>Transaction #{{ payment.payment_id }} · Parking session #{{ payment.session_id }}</p>
+    </div>
+    <a href="{{ url_for('payment.list_payments') }}" class="button button-secondary">Back to Payments</a>
+</header>
+
+<section class="panel">
+    <div class="detail-heading">
+        <div>
+            <p class="muted">Payment Amount</p>
+            <h2 class="payment-amount">₹{{ "%.2f"|format(payment.amount) }}</h2>
+        </div>
+        <div>
+            {% if payment.payment_status == 'PAID' %}
+                <span class="status status-paid">PAID</span>
+            {% else %}
+                <span class="status status-pending">PENDING</span>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="details-grid">
+        <div class="detail-item">
+            <span>Payment ID</span>
+            <strong>#{{ payment.payment_id }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Parking Session</span>
+            <strong>#{{ payment.session_id }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Payment Method</span>
+            <strong>{{ payment.payment_method }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Payment Date</span>
+            <strong>{{ payment.payment_date }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Vehicle Registration</span>
+            <strong>{{ payment.registration_number }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Vehicle Owner</span>
+            <strong>{{ payment.owner_name }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Vehicle Type</span>
+            <strong>{{ payment.vehicle_type }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Contact Number</span>
+            <strong>{{ payment.phone_number or 'Not provided' }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Parking Area</span>
+            <strong>{{ payment.area_name }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Parking Slot</span>
+            <strong>{{ payment.slot_number }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Operator</span>
+            <strong>{{ payment.operator_name }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Session Status</span>
+            <strong>{{ payment.session_status }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Entry Time (UTC)</span>
+            <strong>{{ payment.entry_time }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Exit Time (UTC)</span>
+            <strong>{{ payment.exit_time or 'Not recorded' }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Hourly Rate</span>
+            <strong>₹{{ "%.2f"|format(payment.hourly_rate) }}</strong>
+        </div>
+        <div class="detail-item">
+            <span>Session Amount</span>
+            <strong>₹{{ "%.2f"|format(payment.total_amount or 0) }}</strong>
+        </div>
+    </div>
+</section>
+
+{% if payment.payment_status == 'PENDING' %}
+    <section class="panel confirmation-panel">
+        <h2>Confirm Payment Receipt</h2>
+        <p class="muted">
+            Confirm only after you have verified that the amount was actually received.
+            For UPI, card, and online payments, check the relevant payment confirmation before proceeding.
+        </p>
+
+        <form
+            method="POST"
+            action="{{ url_for('payment.confirm_payment_record', payment_id=payment.payment_id) }}"
+            onsubmit="return confirm('Have you verified receipt of ₹{{ '%.2f'|format(payment.amount) }} for payment #{{ payment.payment_id }}? This will mark the payment as PAID.');"
+        >
+            <button type="submit" class="button button-primary">Confirm Payment Received</button>
+        </form>
+    </section>
+{% else %}
+    <section class="panel">
+        <h2>Payment Confirmed</h2>
+        <p class="muted">This payment is already marked as PAID. No further confirmation is required.</p>
+    </section>
+{% endif %}
+
+<footer class="footer">
+    <p>Smart Parking Management System</p>
+    <p>ParkSmart Administration</p>
+</footer>
+
+{% endblock %}

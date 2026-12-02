@@ -8,7 +8,7 @@
 <header class="page-header">
     <div>
         <h1>Parking Sessions</h1>
-        <p>Monitor vehicles currently parked in your facilities.</p>
+        <p>Monitor vehicle entries, exits, and parking charges.</p>
     </div>
 
     <a href="{{ url_for('parking_session.create_session') }}"
@@ -30,8 +30,8 @@
     </div>
 
     <div class="summary-card">
-        <p>Session Management</p>
-        <h2>Live</h2>
+        <p>Billing Policy</p>
+        <h2>Per Started Hour</h2>
     </div>
 
 </section>
@@ -39,8 +39,10 @@
 <section class="panel">
 
     <h2>Active Parking Records</h2>
+
     <p class="muted">
-        Vehicles that have entered the parking facility and have not exited.
+        Record the vehicle exit when it leaves the parking facility.
+        The system will calculate the parking fee automatically.
     </p>
 
     {% if sessions %}
@@ -48,7 +50,6 @@
         <div class="table-wrapper">
 
             <table>
-
                 <thead>
                     <tr>
                         <th>Session ID</th>
@@ -57,10 +58,11 @@
                         <th>Vehicle Type</th>
                         <th>Parking Area</th>
                         <th>Slot</th>
-                        <th>Entry Time</th>
+                        <th>Entry Time (UTC)</th>
                         <th>Hourly Rate</th>
                         <th>Operator</th>
                         <th>Status</th>
+                        <th>Vehicle Exit</th>
                     </tr>
                 </thead>
 
@@ -86,7 +88,7 @@
                             <td>{{ session.entry_time }}</td>
 
                             <td>
-                                &#8377;{{ "%.2f"|format(session.hourly_rate) }}
+                                ₹{{ "%.2f"|format(session.hourly_rate) }}
                             </td>
 
                             <td>{{ session.operator_name }}</td>
@@ -96,12 +98,40 @@
                                     ACTIVE
                                 </span>
                             </td>
+
+                            <td>
+                                <form
+                                    method="POST"
+                                    action="{{ url_for('parking_session.exit_session', session_id=session.session_id) }}"
+                                    onsubmit="return confirm('Confirm vehicle exit for {{ session.registration_number }}? The parking fee will be calculated and a payment record will be created.');"
+                                >
+
+                                    <select
+                                        name="payment_method"
+                                        required
+                                        style="width: 125px; padding: 7px; margin-bottom: 7px;"
+                                    >
+                                        <option value="">Payment Method</option>
+                                        <option value="CASH">Cash</option>
+                                        <option value="UPI">UPI</option>
+                                        <option value="CARD">Card</option>
+                                        <option value="ONLINE">Online</option>
+                                    </select>
+
+                                    <button
+                                        type="submit"
+                                        class="button button-primary"
+                                    >
+                                        Record Exit
+                                    </button>
+
+                                </form>
+                            </td>
                         </tr>
 
                     {% endfor %}
 
                 </tbody>
-
             </table>
 
         </div>
@@ -110,12 +140,17 @@
 
         <div class="empty-state">
             <h3>No active parking sessions</h3>
-            <p>There are currently no vehicles parked in the facility.</p>
+
+            <p>
+                There are currently no vehicles parked in the facility.
+            </p>
 
             <br>
 
-            <a href="{{ url_for('parking_session.create_session') }}"
-               class="button button-primary">
+            <a
+                href="{{ url_for('parking_session.create_session') }}"
+                class="button button-primary"
+            >
                 Register Vehicle Entry
             </a>
         </div>

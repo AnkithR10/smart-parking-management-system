@@ -1,4 +1,3 @@
-
 from flask import Flask
 
 from app.config import Config
@@ -33,5 +32,9 @@ def create_app():
     # Parking sessions.
     from app.routes.parking_session import parking_session_bp
     app.register_blueprint(parking_session_bp)
+
+    # Payments.
+    from app.routes.payment import payment_bp
+    app.register_blueprint(payment_bp)
 
     return app
